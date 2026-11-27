@@ -1,0 +1,60 @@
+baml:
+  download:
+    job:
+      cron:
+        expression: 0 30 15 * * ?  # 15：30 HK time
+      name: BAML DOWNLOAD Job
+  host: 192.168.83.151
+  known:
+    hosts:
+      location: ${user.home}/.ssh/known_hosts
+  password: peace2014
+  private:
+    key:
+      location: ${user.home}/.ssh/id_rsa
+      passphrase: Colin611}mediatory
+  server:
+    remote:
+      download:
+        path: htdocs/baml
+      path: htdocs/baml
+  upload:
+    job:
+      cron:
+        expression: 0 0 13 * * ?  # 13：00 HK time
+      name: BAML UPLOAD JOB
+  username: developer
+
+logging:
+  level:
+    com:
+      pccw:
+        fileservice: DEBUG
+
+mail:
+  from: insight-noreply-sit@pccwglobal.com
+  to: klaw@pccwglobal.com,jeffreyyu@pccwglobal.com
+
+management:
+  endpoint:
+    health:
+      show-details: always
+  health:
+    mail:
+      enabled: false
+
+report:
+  files:
+    encrypt:
+      key: secret1234567890
+    location: ${java.io.tmpdir}
+
+server:
+  port: 9090
+
+spring:
+  application:
+    name: file-service
+  mail:
+    host: ${DOCKER_HOST_INTERNAL:localhost}
+    port: 1025

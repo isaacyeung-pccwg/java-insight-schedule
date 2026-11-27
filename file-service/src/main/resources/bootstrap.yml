@@ -1,0 +1,13 @@
+encrypt:
+  key-store:
+    location: 'file:///pccw_insight/server.jks'
+    alias: 'mytestkey'
+    password: 'changeme'
+    secret: 'changeme'
+
+spring:
+  cloud:
+    config:
+      enabled: false
+      server:
+        bootstrap: 'true'

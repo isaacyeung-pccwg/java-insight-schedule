@@ -1,0 +1,32 @@
+baml:
+  host: b2b02u.bankofamerica.com
+  known:
+    hosts:
+      location: /run/secrets/known_hosts
+  password: prcc$0775
+  private:
+    key:
+      location: /run/secrets/id_rsa
+      passphrase: Colin611}mediatory
+  server:
+    remote:
+      download:
+        path: /outgoing
+      path: incoming/asiacc
+  username: pccwltdtst
+
+mail:
+  from: insight-noreply-sit@pccwglobal.com
+  to: klaw@pccwglobal.com,jeffreyyu@pccwglobal.com
+
+report:
+  files:
+    encrypt:
+      key: secret1234567890
+    location: /report
+
+spring:
+  profiles: sit-uk
+  mail:
+    host: smtp.it.pccwglobal.com
+    port: 25

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <style>
+    label {
+      font-weight: bolder;
+    }
+  </style>
+</head>
+<body>
+<div>
+  <h3>SFTP Connection Error Report</h3>
+  <p>
+    <label>Message:</label>
+    <span th:text="${notification.getMessage()}"></span>
+  </p>
+  <p>
+    <label>Timestamp:</label>
+    <span th:text="${notification.getTimestamp().toString()}"></span>
+  </p>
+  <p>
+    <label>Job Name:</label>
+    <span th:text="${notification.getJobName()}"></span>
+  </p>
+  <p>
+    <label>SFTP Hostname:</label>
+    <span th:text="${notification.getHostname()}"></span>
+  </p>
+  <p>
+    <label>SFTP Username:</label>
+    <span th:text="${notification.getUsername()}"></span>
+  </p>
+</div>
+</body>
+</html>

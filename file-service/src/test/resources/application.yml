@@ -1,0 +1,79 @@
+spring:
+  application:
+    name: file-service
+
+server:
+  port: 9090
+
+management:
+  endpoint:
+    health:
+      show-details: always
+
+# Custom properties
+report.files.location: ${java.io.tmpdir}
+report.files.encrypt.key: secret1234567890
+
+baml.server.remote.path: htdocs/baml
+baml.server.remote.download.path: htdocs/baml
+baml.host: 192.168.83.151
+baml.username: developer
+baml.password: peace2014
+
+baml.private.key.passphrase: Colin611}mediatory
+baml.private.key.location: ${user.home}/.ssh/id_rsa
+baml.known.hosts.location: ${user.home}/.ssh/known_hosts
+
+# Server is in GMT time zone
+baml:
+  download:
+    job:
+      name: BAML DOWNLOAD Job
+      cron:
+        expression: 0 30 15 * * ?  # 15：30 HK time
+  upload:
+    job:
+      name:  BAML UPLOAD JOB
+      cron:
+        expression: 0 0 13 * * ?  # 13：00 HK time
+
+logging.level.com.pccw.fileservice: DEBUG
+notification:
+  service:
+    api:
+      endpoint: http://localhost:8080
+---
+spring:
+  profiles: sit, uat
+
+baml.server.remote.path: incoming/asiacc
+baml.server.remote.download.path: /outgoing
+baml.host: b2b02u.bankofamerica.com
+baml.username: pccwltdtst
+baml.known.hosts.location: /run/secrets/known_hosts
+baml.private.key.location: /run/secrets/id_rsa
+
+notification:
+  service:
+    api:
+      endpoint: http://localhost:8080
+
+---
+spring:
+  profiles: prod
+
+logging.level.com.hierynomus.sshj: ERROR
+logging.level.net.schmizz.sshj: ERROR
+logging.level.com.pccw.fileservice: INFO
+
+baml.server.remote.path: incoming/asiacc
+baml.server.remote.download.path: /outgoing
+baml.host: b2b22.bankofamerica.com
+baml.username: prccwltd
+baml.known.hosts.location: /run/secrets/known_hosts
+baml.private.key.location: /run/secrets/id_rsa
+
+notification:
+  service:
+    api:
+      endpoint: http://localhost:8080

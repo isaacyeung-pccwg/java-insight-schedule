@@ -1,0 +1,6 @@
+encrypt:
+  key-store:
+    location: ${ENCRYPT_KEYSTORE_LOC}
+    alias: ${ENCRYPT_ALIAS}
+    password: ${ENCRYPT_PASSWORD}
+    secret: ${ENCRYPT_SECRET}

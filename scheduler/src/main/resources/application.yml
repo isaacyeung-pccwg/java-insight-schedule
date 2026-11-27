@@ -1,0 +1,109 @@
+baml:
+  import:
+    log:
+      report:
+        recent:
+          days: 7
+
+decrypt:
+  key: Ironman
+
+epicor:
+  db:
+    host: 192.168.81.169
+    password: 5h45tr4
+    username: for_scripts
+
+import:
+  cc:
+    job:
+      checkmodifiedtime: true  # wheather to check modified time of BAML file,default is true
+      cron:
+        expression: 0 0 16 * * ?  # everyday 16:00
+      name: Import CC info
+
+insight:
+  db:
+    host: localhost
+    password: insight
+    schema: WebHynet
+    username: insight
+
+logging:
+  level:
+    com:
+      pccw:
+        schedule: debug
+
+mail:
+  from: insight-noreply-sit@pccwglobal.com
+
+management:
+  endpoint:
+    health:
+      show-details: always
+  health:
+    mail:
+      enabled: false
+
+quartz:
+  db:
+    host: localhost
+    password: quartz
+    schema: quartzDb
+    username: quartz
+
+report:
+  files:
+    encrypt:
+      key: secret1234567890
+    location: ${java.io.tmpdir}
+  job:
+    cron:
+      expression: 0 5 0 1/1 * ?  # 0:05 mid-night
+    name: Remittance and control report
+
+spring:
+  application:
+    name: insight-schedule
+  datasource:
+    hikari:
+      connection-test-query: select 1
+      maximum-pool-size: 30
+      pool-name: quartzDBPool
+    password: ${quartz.db.password}
+    url: jdbc:mysql://${quartz.db.host}:3306/${quartz.db.schema}?autoReconnect=true&useLegacyDatetimeCode=false&serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${quartz.db.username}
+  flyway:
+    baseline-on-migrate: true
+    check-location: true
+  insight-datasource:
+    hikari:
+      connection-test-query: select 1
+      maximum-pool-size: 30
+      pool-name: insightDBPool
+    password: ${insight.db.password}
+    url: jdbc:mysql://${insight.db.host}:3306/${insight.db.schema}?autoReconnect=true&useLegacyDatetimeCode=false&serverTimezone=UTC&useSSL=false
+    username: ${insight.db.username}
+  mail:
+    host: ${DOCKER_HOST_INTERNAL:localhost}
+    port: 1025
+  quartz:
+    jdbc:
+      initialize-schema: never
+    properties:
+      org:
+        quartz:
+          jobStore:
+            class: org.quartz.impl.jdbcjobstore.JobStoreTX
+            driverDelegateClass: org.quartz.impl.jdbcjobstore.StdJDBCDelegate
+            useProperties: false
+          scheduler:
+            instanceId: AUTO
+            instanceName: expenseClaimScheduler
+            jmx:
+              export: true
+          threadPool:
+            class: org.quartz.simpl.SimpleThreadPool
+    scheduler-name: expense-claim-scheduler
+    wait-for-jobs-to-complete-on-shutdown: true

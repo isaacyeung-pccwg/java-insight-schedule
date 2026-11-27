@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <style>
+    label {
+      font-weight: bolder;
+    }
+  </style>
+</head>
+<body>
+<div th:if="${report.getErrorResultList().size() > 0}">
+  <h3>Error Report</h3>
+  <table border=1>
+    <thead>
+    <tr>
+      <th>Row</th>
+      <th>Type</th>
+      <th>StaffNo.</th>
+      <th>Account Number</th>
+      <th>Credit Card Account Status</th>
+      <th>Effective Date</th>
+      <th>Failed Reason</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="error, iStat: ${report.getErrorResultList()}">
+      <td><span th:text="${error.getResult().getCsvRowNumber()}"></span></td>
+      <td><span th:text="${error.getResult().getCardType()}"> </span></td>
+      <td><span th:text="${error.getResult().getStaffNo()}"> </span></td>
+      <td><span th:text="${error.getResult().getMaskedCardNo()}"> </span></td>
+      <td><span th:text="${error.getResult().getCardStatusDescription()}"> </span></td>
+      <td><span
+          th:text="${#temporals.format(error.getResult().getEffectiveDate(), 'dd-MMM-yyyy')?.toUpperCase()}"> </span>
+      </td>
+      <td><span th:text="${#strings.listJoin(error.getMessages(), ', ')}"> </span></td>
+    </tr>
+    </tbody>
+  </table>
+  <h4 color="red">*Program Admin in PCCW Global, please help to follow up with BAML.</h4>
+  <br/>
+  <br/>
+</div>
+<div>
+  <h3>Summary Report</h3>
+  <p>
+    <label>Import File name:</label>
+    <span th:text="${report.getFileName()}">pccw1001427.csv</span>
+  </p>
+  <p>
+    <label>Import File creation date:</label>
+    <span
+        th:text="${#temporals.format(report.getFileCreationDate(), 'dd-MMM-yyyy').toUpperCase()}"></span>
+  </p>
+  <p>
+    <label>Import date:</label>
+    <span
+        th:text="${#temporals.format(report.getImportDate(), 'dd-MMM-yyyy').toUpperCase()}"></span>
+  </p>
+  <p>
+    <label>Total Records in file:</label>
+    <span th:text="${report.getTotal()}"></span>
+  </p>
+  <p>
+    <label>Record Movement:</label>
+  </p>
+  <table border=1>
+    <thead>
+    <tr>
+      <th>Updated</th>
+      <th>Inserted</th>
+      <th>Unchanged</th>
+      <th>Error</th>
+      <th>Obsoleted</th>
+      <th>Total</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+      <td><span th:text="${report.getNoOfUpdated()}"></span></td>
+      <td><span th:text="${report.getNoOfSaved()}"> </span></td>
+      <td><span
+          th:text="${report.getTotal() - report.getNoOfUpdated() - report.getNoOfSaved() - report.getErrorResultList().size() - report.getExpiredErrorResultList().size()}"> </span>
+      </td>
+      <td><span th:text="${report.getErrorResultList().size()}"> </span></td>
+      <td><span th:text="${report.getExpiredErrorResultList().size()}"> </span></td>
+      <td><span th:text="${report.getTotal()}"> </span></td>
+    </tr>
+  </table>
+</div>
+</body>
+</html>

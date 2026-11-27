@@ -1,0 +1,45 @@
+decrypt:
+  key: Ironman
+
+epicor:
+  db:
+    host: 192.168.81.169
+    password: '{cipher}AgAT4g4zwq056fh1ovoU7suvMWV+BDylahdJWwIPln0gUsCIpPIzaw0Q0VnqaNsW6OvuHXdtFw6ElYGhWy2OUPl+OMSPL9ikvWWTTZ79dVnUW3I9M7ydKUaP5je0HspsNT8IO6vaM8osOgyCbhV9idRul6YmKjYsByOONS7ofaO4765K+FBMFmVpxAY1E7rTTiOZxqrClkcXltFe+FEDiL1f8ywp2xiJmsy6fPUd0QeJmFKT7B2eT9hR58fqdqKSlHdEuZdCi4GMfnmC0Vk9XtaHUAYW6mzk5JY37v99tht74Fenb+eNQTpLPV6T2PF4vWnW/gi2fjsbaLy1AAVCLe7DIT7k6PL8GZOzUQJsPQvt/UqxV71SWgen8cGCHFdTo6FsUQHn1Tf0s5AZi2yP/nCFj84Qex12dF/TWuyMsUcJJDfMZ/GP6tai90gTO+6FO0PY2QpLafpt73/IpgO55nbc36zqksVec7oNhf0ylzBFxCSv1xjRViz/7r+zQybYrPNS6BqhxHokwZFDQkeVR+p0pqh9Uo08xKgKX9j00YUq4P/DKsKebVdOiOZkO4vnSvjOlQf8u6ajefLMv1tOojVZogN6PpGKhzl9XgKzYyuT69heYarSctFHBfLK71ETlQwKpgcSZeXn3/HQb7/M7m4lqVpaPEm3vRvq8mUTl68mIFY2Av1Ibb1PsiQJkn2lh9YgliZAUASVDgPhupzhEVIT'
+    username: for_scripts
+
+insight:
+  db:
+    host: sit-indb.bss.pccwglobal.com
+    password: '{cipher}AgCtFuugr3UX+S2DK1PwxMTJqSQjFqtNahtKDOetglbrNyfLXtPuFVlJiankN1KY9XEzVmpp2ymgL+Qnhbp4U4lE5U00DVTbdW3d1cJEd5cCDBCUZ9TDJiwN6T7+Se6CXMwCo3o01bjkLcJwRBHhi2HibccKrBe5E1UANXuOaicI/Et6GWR+t2L2wETvYBXU9JdULFjVdS9gN2sqPCeJmHwOakS8AKeE3KO3VWDMg2LGA3zeH/ZZuEX96b5TPishfgar3bWUsRMFP+PvT9sRqaVcuZruqsKNu+CvMBId3QtxvaL2wztslDLCESc5KRq3IM31x9ivAJc/U8KJpL6/psj3f5/kSdl6O86x9V5mBD0dcs2H3LQ4bRtnNSxZydR8fVsCCBUAZIjhTmpc6tRnXj9BCD/o6xtLHD2aEZ/EYIfv0i952jsjld3I27i9Tp3wEUl3LrPRg7qVRh+raSjIn+dGrLA4JXk5ChbVqf5lJ73GfqHnlMEcNhQxtP8+c5c5axEQF/smVQyBaOt66dxVCbxoUtIbsb6xJEfEcAVEhTn/UjY9bIf2GkE2YnZmHE+v6BAuBy77Ar1dON6JopreCPe67XY6u2iW3c+JfDDOcw9fu8togI1l3u426pbcpjaaJteLCvsL+Bk36Ug4YbVYPGG5HkjdGqtSLiyhHGhCboUmQI+GC7YWRDglrW8seR2I+TwwrgglrvufXITY25tQ2d4wn1maknrcqhHFsZzzLJL5Tg=='
+    schema: WebHynet
+    username: devdcninsch
+
+import:
+  cc:
+    job:
+      checkmodifiedtime: false
+
+mail:
+  from: insight-noreply-sit@pccwglobal.com
+
+quartz:
+  db:
+    host: quartz-db
+    password: quartz.db.password
+    schema: quartzDb
+    username: quartz
+
+report:
+  files:
+    encrypt:
+      key: secret1234567890
+    location: /report
+  job:
+    cron:
+      expression: 0 5 0 1/1 * ?  # 0:05 mid-night
+    name: "Remittance and control report"
+
+spring:
+  mail:
+    host: smtp.it.pccwglobal.com
+    port: 25
