@@ -99,18 +99,24 @@ public class SFTPServiceImpl implements SFTPService {
             List<RemoteResourceInfo> remoteFiles =
                 sftpClient.ls(
                     remotePath,
-                    resource -> resource.isRegularFile() && resource.getName().endsWith(".csv"));
+                    //resource -> resource.isRegularFile() 
+                  resource -> !resource.isDirectory()
+                  && resource.getName().toLowerCase().endsWith(".csv"));
             log.debug(
                 "Start downloading file {}",
                 remoteFiles.stream().map(RemoteResourceInfo::getName).collect(Collectors.toList()));
             for (RemoteResourceInfo remoteFile : remoteFiles) {
-              sftpClient.get(remoteFile.getPath(), localPath);
-              log.debug("Remote file {} downloaded to {}", remoteFile.getPath(), localPath);
+              File targetFile = new File(localPath, remoteFile.getName());
+              sftpClient.get(remoteFile.getPath(), new FileSystemFile(targetFile));
+              log.debug("Remote file {} downloaded to {}", remoteFile.getPath(), targetFile.getAbsolutePath());
+              //sftpClient.get(remoteFile.getPath(), localPath);
+              //log.debug("Remote file {} downloaded to {}", remoteFile.getPath(), localPath);
             }
             success = true;
           }
         } catch (IOException e) {
           failures++;
+          log.warn("SFTP download attempt {}/{} failed: {}", failures + 1, maxRetries + 1, e.getMessage(), e);
           if (failures >= maxRetries) {
             throw e;
           }
